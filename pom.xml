@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.0</version>
+    <version>4.1.2</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>com.example</groupId>
@@ -19,7 +19,7 @@
     <jasperreports.version>7.0.7</jasperreports.version>
     <!--<jasperreports.version>6.21.3</jasperreports.version>-->
     <dss.bom.version>6.4</dss.bom.version>
-    <spring-cloud-aws.version>4.1.0</spring-cloud-aws.version>
+    <spring-cloud-aws.version>4.2.0</spring-cloud-aws.version>
     <awsxray.bom.version>2.20.0</awsxray.bom.version>
     <terasoluna.version>5.11.0.RELEASE</terasoluna.version>
     <!-- MapStruct -->
@@ -104,7 +104,7 @@
       <groupId>net.sf.jasperreports</groupId>
       <artifactId>jasperreports-barcode4j</artifactId>
       <version>${jasperreports.version}</version>
-     </dependency>
+    </dependency>
     <!-- PDFのパスワード設定する場合に、bouncycastleを利用するため追加定義が必要 -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
