@@ -2,11 +2,9 @@ package com.example.fw.web.io;
 
 import java.io.File;
 import java.io.InputStream;
-import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
@@ -15,9 +13,11 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.Assert;
+import org.springframework.web.util.UriUtils;
 
 /// レスポンスデータを作成するためのユーティリティメソッドクラス
 public class ResponseUtil {
+
     private ResponseUtil() {
     }
 
@@ -25,10 +25,11 @@ public class ResponseUtil {
     ///
     /// @param inputStream ダウンロードするPDFファイルの入力ストリーム
     /// @param fileName    ファイル名
-    /// @param fileSize ファイルサイズ
+    /// @param fileSize    ファイルサイズ
     /// @return レスポンスデータ
-    public static ResponseEntity<Resource> createResponseForPDF(final InputStream inputStream, final String fileName,
-            final long fileSize) {
+    public static ResponseEntity<Resource> createResponseForPDF(final InputStream inputStream,
+        final String fileName,
+        final long fileSize) {
         Assert.notNull(inputStream, "inputStreamがnullです。");
         Assert.hasText(fileName, "fileNameが空です。");
         Assert.isTrue(fileSize > 0, "fileSizeは0より大きい値である必要があります。");
@@ -58,7 +59,8 @@ public class ResponseUtil {
         Assert.isTrue(Files.exists(filePath), "filePathが存在しません。");
         // FileSystemResourceを使用
         Resource reportResource = new FileSystemResource(filePath);
-        return createResponse(MediaType.APPLICATION_PDF, reportResource, filePath.getFileName().toString());
+        return createResponse(MediaType.APPLICATION_PDF, reportResource,
+            filePath.getFileName().toString());
     }
 
     /// ダウンロードファイル用のレスポンスを生成する
@@ -67,16 +69,17 @@ public class ResponseUtil {
     /// @param resource  ダウンロードするファイルのリソース
     /// @param fileName  ファイル名
     /// @return レスポンスデータ
-    private static ResponseEntity<Resource> createResponse(final MediaType mediaType, final Resource resource,
-            final String fileName) {
+    private static ResponseEntity<Resource> createResponse(final MediaType mediaType,
+        final Resource resource,
+        final String fileName) {
         return ResponseEntity.ok()//
-                .contentType(mediaType)//
-                .cacheControl(CacheControl.noCache())//
-                .header(HttpHeaders.CONTENT_DISPOSITION, //
-                        ContentDisposition.attachment()//
-                                .filename(encodeUtf8(fileName))//
-                                .build().toString())//
-                .body(resource);
+            .contentType(mediaType)//
+            .cacheControl(CacheControl.noCache())//
+            .header(HttpHeaders.CONTENT_DISPOSITION, //
+                ContentDisposition.attachment()//
+                    .filename(encodeUtf8(fileName))//
+                    .build().toString())//
+            .body(resource);
     }
 
     /// ファイル名をUTF-8でエンコードする
@@ -84,6 +87,6 @@ public class ResponseUtil {
     /// @param fileName ファイル名
     /// @return エンコードされたファイル名
     private static String encodeUtf8(final String fileName) {
-        return URLEncoder.encode(fileName, StandardCharsets.UTF_8);
+        return UriUtils.encode(fileName, StandardCharsets.UTF_8);
     }
 }
